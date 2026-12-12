@@ -495,7 +495,6 @@ appsettings.*.Local.json
 .vs/
 
 # Local instructions for agents (not public; Federico's decision, 2026-08-26)
-CLAUDE.md
 AGENTS.md
 
 # OpenCode local configuration
@@ -516,7 +515,7 @@ packaging/windows/payload/
 packaging/linux/root/
 packaging/linux/out/
 
-# Work plans stay LOCAL, like CLAUDE.md. They hold the scaffolding of work already done -
+# Work plans stay LOCAL, like AGENTS.md. They hold the scaffolding of work already done -
 # task lists, the order to do them in - mixed with measurements that still hold, and in places
 # they describe a state that no longer exists. The part of those measurements that matters
 # to whoever changes the code is in the code's own comments, which are versioned.

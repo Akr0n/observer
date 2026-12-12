@@ -75,7 +75,7 @@ done
 echo "Version $VERSION"
 
 rm -rf "$STAGING" "$OUT_DIR"
-mkdir -p "$STAGING/DEBIAN" "$STAGING/usr/lib/observer/service" "$STAGING/usr/lib/observer/dashboard"          "$STAGING/usr/lib/observer/cli" "$STAGING/usr/bin" "$STAGING/lib/systemd/system"          "$STAGING/usr/share/doc/observer" "$STAGING/usr/share/applications"          "$STAGING/usr/share/icons/hicolor/256x256/apps" "$STAGING/usr/share/man/man1" "$STAGING/usr/share/lintian/overrides" "$STAGING/etc/ufw/applications.d" "$OUT_DIR"
+mkdir -p "$STAGING/DEBIAN" "$STAGING/usr/lib/observer/service" "$STAGING/usr/lib/observer/dashboard"          "$STAGING/usr/lib/observer/cli" "$STAGING/usr/bin" "$STAGING/usr/lib/systemd/system"          "$STAGING/usr/share/doc/observer" "$STAGING/usr/share/applications"          "$STAGING/usr/share/icons/hicolor/256x256/apps" "$STAGING/usr/share/man/man1" "$STAGING/usr/share/lintian/overrides" "$STAGING/etc/ufw/applications.d" "$OUT_DIR"
 
 publish() {
     local project="$1" destination="$2"
@@ -122,7 +122,10 @@ chmod 0755 "$STAGING/usr/lib/observer/cli/observer"
 # libraries that come from NuGet packages still carry their symbol tables.
 find "$STAGING/usr/lib/observer" -name '*.so' -exec strip --strip-unneeded {} +
 
-install -m 0644 "$SCRIPT_DIR/debian/observer.service" "$STAGING/lib/systemd/system/observer.service"
+# usr/lib, not lib: /lib is a symlink to /usr/lib on every distro we support (DEP17), and
+# lintian flags a unit installed in the legacy path as aliased-location. On an upgrade dpkg
+# sees a new path, installs the unit there, and removes the file at the old one.
+install -m 0644 "$SCRIPT_DIR/debian/observer.service" "$STAGING/usr/lib/systemd/system/observer.service"
 # control is a template: the version is filled in from outside, from Directory.Build.props.
 sed "s/@VERSION@/$VERSION/" "$SCRIPT_DIR/debian/control" > "$STAGING/DEBIAN/control"
 chmod 0644 "$STAGING/DEBIAN/control"
