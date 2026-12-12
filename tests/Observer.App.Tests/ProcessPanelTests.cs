@@ -220,8 +220,8 @@ public class ProcessPanelTests
     [Fact]
     public void ARowReadsInFullWithItsHeadings() =>
         Assert.Equal(
-            "claude, CPU 15.1 %, memory 228.5 MiB, I/O 1.1 MiB/s",
-            new ProcessRowState(1, "claude", "15.1 %", "228.5 MiB", "1.1 MiB/s").AccessibleName);
+            "demo, CPU 15.1 %, memory 228.5 MiB, I/O 1.1 MiB/s",
+            new ProcessRowState(1, "demo", "15.1 %", "228.5 MiB", "1.1 MiB/s").AccessibleName);
 
     [Fact]
     public async Task ClosingThePanelForgetsEverything()

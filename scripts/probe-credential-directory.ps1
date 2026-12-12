@@ -8,7 +8,7 @@
     from sessions with no elevation, where a folder owned by a foreign account cannot even be built
     and where SYSTEM's rights over C:\ProgramData cannot be exercised. Every claim that depends on
     those rights was reasoned, not measured, until this script was first run (2026-09-30: every
-    check passed; see the README and CLAUDE.md for what it settled). It measures them. It registers throwaway
+    check passed; see the README for what it settled). It measures them. It registers throwaway
     services that run the REAL Observer.Service.exe as LocalSystem - the account and the code path
     of production - each one pointed at a folder built to look like one of the cases the release
     notes describe, and records what happened.

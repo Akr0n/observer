@@ -60,7 +60,7 @@ public class ClipboardCopyTests
         // number read digit by digit on every row is noise between whoever is scrolling and
         // what they are looking for. Two almost identical sentences, and the difference is
         // deliberate.
-        ProcessRowState row = new(31337, "claude", "15.1 %", "228.5 MiB", "1.1 MiB/s");
+        ProcessRowState row = new(31337, "demo", "15.1 %", "228.5 MiB", "1.1 MiB/s");
 
         Assert.DoesNotContain("pid", row.AccessibleName, StringComparison.Ordinal);
         Assert.DoesNotContain("31337", row.AccessibleName, StringComparison.Ordinal);

@@ -36,7 +36,7 @@ public sealed record ProcessRowState(int Pid, string Name, string Cpu, string Me
     /// <summary>The whole row read out, for whoever cannot see it: the name and the three
     /// columns with their heading.</summary>
     /// <remarks>
-    /// A screen reader reading four separate TextBlocks says "claude, 15.1 %, 228.5 MiB, 1.1
+    /// A screen reader reading four separate TextBlocks says "demo, 15.1 %, 228.5 MiB, 1.1
     /// MiB/s" without saying what they are: the column headings, which the eye keeps in mind,
     /// do not exist for the ear.
     /// </remarks>
